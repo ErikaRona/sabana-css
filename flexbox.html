@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flexbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f6f7fb; --surface:#ffffff; --text:#1f2937; --muted:#6b7280; --primary:#7c3aed; --primary-2:#a78bfa; --ring:rgba(124,58,237,.25); --shadow:0 10px 30px rgba(0,0,0,.08); --radius:16px; }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 800px at -10% -20%, #ede9fe 0%, transparent 60%),radial-gradient(1200px 800px at 110% -10%, #e0e7ff 0%, transparent 60%),var(--bg);color:var(--text)}
+    .app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+    aside{position:sticky;top:0;height:100vh;overflow:auto;padding:22px;border-right:1px solid #eef2ff;background:linear-gradient(180deg,#faf5ff,#ffffff)}
+    .brand{font-weight:700;font-size:20px}.subtitle{font-size:12px;color:var(--muted);margin-bottom:16px}
+    nav ul{list-style:none;padding:0;margin:0} nav li{margin:8px 0}
+    .nav-link{display:flex;align-items:center;gap:10px;padding:10px 12px;text-decoration:none;color:var(--text);border:1px solid #eef2ff;border-radius:12px;background:#fff;transition:box-shadow .2s ease,border-color .2s ease,transform .05s ease}
+    .nav-link:hover{border-color:var(--primary-2);box-shadow:var(--shadow)} .nav-link.active{box-shadow:0 0 0 3px var(--ring);border-color:var(--primary-2)}
+    .icon{width:18px;height:18px;display:grid;place-items:center;color:var(--primary)}
+    main{padding:28px}
+    .page{background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;border-radius:var(--radius);padding:34px 24px;box-shadow:var(--shadow);margin-bottom:20px;position:relative;overflow:hidden}
+    .page::after{content:"";position:absolute;inset:-20% -10% auto auto;width:500px;height:220px;background:radial-gradient(300px 150px at 70% 30%, rgba(255,255,255,.35), transparent 60%);transform:rotate(12deg)}
+    h1{margin:0 0 6px;font-size:30px} .lead{margin:0;color:#eef2ff}
+    .content{background:#fff;border:1px solid #eef2ff;border-radius:14px;padding:18px;box-shadow:var(--shadow);color:var(--text)}
+    pre{background:#0b1021;color:#e5e7eb;padding:12px;border-radius:12px;overflow:auto}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">Navegación</div>
+      <div class="subtitle">Guía elegante de CSS</div>
+      <nav>
+        <ul>
+          <li><a class="nav-link" href="index.html"><span class="icon">🏠</span><span>Inicio</span></a></li>
+          <li><a class="nav-link" href="sintaxis-css.html"><span class="icon">1</span><span>Sintaxis de CSS</span></a></li>
+          <li><a class="nav-link" href="tipos-selectores-basicos.html"><span class="icon">2</span><span>Tipos de selectores básicos</span></a></li>
+          <li><a class="nav-link" href="selectores-combinados-jerarquicos.html"><span class="icon">3</span><span>Selectores combinados y jerárquicos</span></a></li>
+          <li><a class="nav-link" href="colores-css.html"><span class="icon">4</span><span>Colores en CSS</span></a></li>
+          <li><a class="nav-link" href="unidades-medida.html"><span class="icon">5</span><span>Unidades de medida</span></a></li>
+          <li><a class="nav-link" href="propiedades-texto.html"><span class="icon">6</span><span>Propiedades de texto</span></a></li>
+          <li><a class="nav-link" href="propiedades-fondo.html"><span class="icon">7</span><span>Propiedades de fondo</span></a></li>
+          <li><a class="nav-link" href="box-model.html"><span class="icon">8</span><span>Box Model</span></a></li>
+          <li><a class="nav-link" href="display.html"><span class="icon">9</span><span>Display</span></a></li>
+          <li><a class="nav-link" href="position-overflow-zindex.html"><span class="icon">10</span><span>Position/Overflow/z-index</span></a></li>
+          <li><a class="nav-link active" href="flexbox.html"><span class="icon">11</span><span>Flexbox</span></a></li>
+          <li><a class="nav-link" href="grid.html"><span class="icon">12</span><span>Grid</span></a></li>
+          <li><a class="nav-link" href="pseudo-clases.html"><span class="icon">13</span><span>Pseudo-clases</span></a></li>
+          <li><a class="nav-link" href="pseudo-elementos.html"><span class="icon">14</span><span>Pseudo-elementos</span></a></li>
+               <li><a class="nav-link" href="transiciones.html"><span class="icon">15</span><span>transiciones</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main>
+      <header class="page">
+        <h1>11. Flexbox (diseño flexible)</h1>
+        <p class="lead">Ejes, alineación y distribución de elementos.</p>
+      </header>
+      <article class="content">
+        <h2>Conceptos clave</h2>
+        <ul>
+          <li><strong>Eje principal (main axis):</strong> definido por <code>flex-direction</code>.</li>
+          <li><strong>Eje secundario (cross axis):</strong> perpendicular al principal.</li>
+          <li><strong>Contenedor flex:</strong> se activa con <code>display:flex</code> o <code>inline-flex</code>.</li>
+          <li><strong>Ítems flex:</strong> los elementos hijos del contenedor.</li>
+        </ul>
+
+        <h2>Propiedades del contenedor</h2>
+        <ul>
+          <li><code>flex-direction</code>: row | row-reverse | column | column-reverse</li>
+          <li><code>flex-wrap</code>: nowrap | wrap | wrap-reverse</li>
+          <li><code>justify-content</code>: start | end | center | space-between | space-around | space-evenly</li>
+          <li><code>align-items</code>: stretch | start | end | center | baseline</li>
+          <li><code>align-content</code>: controla varias líneas (cuando hay wrap).</li>
+          <li><code>gap</code>: espacio entre ítems.</li>
+        </ul>
+
+        <h2>Propiedades de los ítems</h2>
+        <ul>
+          <li><code>flex-grow</code>: define cuánto puede crecer un ítem.</li>
+          <li><code>flex-shrink</code>: define cuánto puede reducirse.</li>
+          <li><code>flex-basis</code>: tamaño base del ítem.</li>
+          <li><code>flex</code>: shorthand de grow, shrink y basis.</li>
+          <li><code>align-self</code>: sobrescribe la alineación de un ítem individual.</li>
+          <li><code>order</code>: cambia el orden visual de los ítems.</li>
+        </ul>
+
+        <h2>Ejemplo</h2>
+        <pre><code>.fila {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item { flex: 1 1 120px; }
+.item--doble { flex: 2 1 120px; }
+</code></pre>
+
+        <h2>Ejercicio</h2>
+        <p>Crea una fila con tres cajas. La central debe ocupar el doble de espacio, todas alineadas verticalmente al centro y con un espacio de 16px entre ellas.</p>
+
+        <h2>Cheat Sheet rápido</h2>
+        <pre><code>display: flex;
+flex-direction: row | column;
+justify-content: start | center | end | space-between;
+align-items: start | center | end | stretch;
+gap: 8px;
+flex: grow shrink basis;
+</code></pre>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

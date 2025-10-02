@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Position, Overflow y z-index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f6f7fb; --surface:#ffffff; --text:#1f2937; --muted:#6b7280; --primary:#7c3aed; --primary-2:#a78bfa; --ring:rgba(124,58,237,.25); --shadow:0 10px 30px rgba(0,0,0,.08); --radius:16px; }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 800px at -10% -20%, #ede9fe 0%, transparent 60%),radial-gradient(1200px 800px at 110% -10%, #e0e7ff 0%, transparent 60%),var(--bg);color:var(--text)}
+    .app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+    aside{position:sticky;top:0;height:100vh;overflow:auto;padding:22px;border-right:1px solid #eef2ff;background:linear-gradient(180deg,#faf5ff,#ffffff)}
+    .brand{font-weight:700;font-size:20px}.subtitle{font-size:12px;color:var(--muted);margin-bottom:16px}
+    nav ul{list-style:none;padding:0;margin:0} nav li{margin:8px 0}
+    .nav-link{display:flex;align-items:center;gap:10px;padding:10px 12px;text-decoration:none;color:var(--text);border:1px solid #eef2ff;border-radius:12px;background:#fff;transition:box-shadow .2s ease,border-color .2s ease,transform .05s ease}
+    .nav-link:hover{border-color:var(--primary-2);box-shadow:var(--shadow)} .nav-link.active{box-shadow:0 0 0 3px var(--ring);border-color:var(--primary-2)}
+    .icon{width:18px;height:18px;display:grid;place-items:center;color:var(--primary)}
+    main{padding:28px}
+    .page{background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;border-radius:var(--radius);padding:34px 24px;box-shadow:var(--shadow);margin-bottom:20px;position:relative;overflow:hidden}
+    .page::after{content:"";position:absolute;inset:-20% -10% auto auto;width:500px;height:220px;background:radial-gradient(300px 150px at 70% 30%, rgba(255,255,255,.35), transparent 60%);transform:rotate(12deg)}
+    h1{margin:0 0 6px;font-size:30px} .lead{margin:0;color:#eef2ff}
+    .content{background:#fff;border:1px solid #eef2ff;border-radius:14px;padding:18px;box-shadow:var(--shadow);color:var(--text)}
+    pre{background:#0b1021;color:#e5e7eb;padding:12px;border-radius:12px;overflow:auto}
+    .example{border:2px dashed var(--primary);padding:8px;margin:10px;background:#f3e8ff;border-radius:8px}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">Navegación</div>
+      <div class="subtitle">Guía elegante de CSS</div>
+      <nav>
+        <ul>
+          <li><a class="nav-link" href="index.html"><span class="icon">🏠</span><span>Inicio</span></a></li>
+          <li><a class="nav-link" href="sintaxis-css.html"><span class="icon">1</span><span>Sintaxis de CSS</span></a></li>
+          <li><a class="nav-link" href="tipos-selectores-basicos.html"><span class="icon">2</span><span>Tipos de selectores básicos</span></a></li>
+          <li><a class="nav-link" href="selectores-combinados-jerarquicos.html"><span class="icon">3</span><span>Selectores combinados y jerárquicos</span></a></li>
+          <li><a class="nav-link" href="colores-css.html"><span class="icon">4</span><span>Colores en CSS</span></a></li>
+          <li><a class="nav-link" href="unidades-medida.html"><span class="icon">5</span><span>Unidades de medida</span></a></li>
+          <li><a class="nav-link" href="propiedades-texto.html"><span class="icon">6</span><span>Propiedades de texto</span></a></li>
+          <li><a class="nav-link" href="box-model.html"><span class="icon">8</span><span>Box Model</span></a></li>
+          <li><a class="nav-link" href="display.html"><span class="icon">9</span><span>Display</span></a></li>
+          <li><a class="nav-link active" href="position-overflow-zindex.html"><span class="icon">10</span><span>Position/Overflow/z-index</span></a></li>
+          <li><a class="nav-link" href="flexbox.html"><span class="icon">11</span><span>Flexbox</span></a></li>
+          <li><a class="nav-link" href="grid.html"><span class="icon">12</span><span>Grid</span></a></li>
+          <li><a class="nav-link" href="pseudo-clases.html"><span class="icon">13</span><span>Pseudo-clases</span></a></li>
+          <li><a class="nav-link" href="pseudo-elementos.html"><span class="icon">14</span><span>Pseudo-elementos</span></a></li>
+                 <li><a class="nav-link" href="transiciones.html"><span class="icon">15</span><span>transiciones</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main>
+      <header class="page">
+        <h1>10. Position, Overflow y z-index</h1>
+        <p class="lead">Control del flujo, visibilidad y superposición de elementos.</p>
+      </header>
+      <article class="content">
+        <h2>📍 Position</h2>
+        <p>La propiedad <code>position</code> determina cómo se ubica un elemento dentro del flujo del documento.</p>
+        <ul>
+          <li><b>static:</b> valor por defecto, sigue el flujo normal.</li>
+          <li><b>relative:</b> se posiciona relativo a su lugar original.</li>
+          <li><b>absolute:</b> se posiciona relativo al primer ancestro con <code>position: relative</code> o al viewport.</li>
+          <li><b>fixed:</b> se queda fijo respecto al viewport (aunque se haga scroll).</li>
+          <li><b>sticky:</b> híbrido entre relative y fixed, se pega al scroll en un rango definido.</li>
+        </ul>
+        <pre><code>.caja-relativa { position: relative; top: 20px; left: 10px; }
+.caja-absoluta { position: absolute; top: 0; right: 0; }
+.caja-fija { position: fixed; bottom: 0; left: 0; }
+.caja-sticky { position: sticky; top: 0; }</code></pre>
+
+        <h2>📦 Overflow</h2>
+        <p>La propiedad <code>overflow</code> controla cómo se maneja el contenido que se desborda del contenedor.</p>
+        <ul>
+          <li><b>visible:</b> el contenido sobresale (por defecto).</li>
+          <li><b>hidden:</b> el contenido extra se oculta.</li>
+          <li><b>scroll:</b> siempre agrega barras de scroll.</li>
+          <li><b>auto:</b> agrega scroll solo si es necesario.</li>
+        </ul>
+        <pre><code>.caja-scroll {
+  width: 150px; height: 80px;
+  overflow: auto;
+  border: 2px solid #a78bfa;
+}</code></pre>
+        <div class="example caja-scroll" style="width:150px;height:80px;overflow:auto;">
+          Este es un ejemplo de overflow. El contenido es más largo de lo que el contenedor permite, por eso aparece scroll automático.
+        </div>
+
+        <h2>🪜 z-index</h2>
+        <p>La propiedad <code>z-index</code> define el orden en el eje Z (profundidad). Un número mayor significa que el elemento está más arriba.</p>
+        <pre><code>.caja1 { position: absolute; z-index: 1; }
+.caja2 { position: absolute; z-index: 10; }</code></pre>
+        <div style="position:relative; height:120px;">
+          <div class="example" style="position:absolute; top:20px; left:20px; background:#fca5a5; z-index:1;">Caja z-index 1</div>
+          <div class="example" style="position:absolute; top:40px; left:40px; background:#60a5fa; z-index:10;">Caja z-index 10</div>
+        </div>
+
+        <h2>📝 Resumen rápido</h2>
+        <ul>
+          <li><b>Position:</b> controla ubicación (static, relative, absolute, fixed, sticky).</li>
+          <li><b>Overflow:</b> decide cómo se maneja contenido sobrante.</li>
+          <li><b>z-index:</b> ordena qué elementos van arriba/abajo.</li>
+        </ul>
+      </article>
+    </main>
+  </div>
+</body>
+</html>

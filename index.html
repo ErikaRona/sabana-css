@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía Elegante de CSS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #7c3aed;
+      --primary-2: #a78bfa;
+      --ring: rgba(124,58,237,.25);
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at -10% -20%, #ede9fe 0%, transparent 60%),
+                  radial-gradient(1200px 800px at 110% -10%, #e0e7ff 0%, transparent 60%),
+                  var(--bg);
+      color: var(--text);
+    }
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+    aside {
+      position: sticky; top: 0; height: 100vh; overflow: auto;
+      padding: 22px; border-right: 1px solid #eef2ff;
+      background: linear-gradient(180deg, #faf5ff, #ffffff);
+    }
+    .brand { font-weight: 700; font-size: 20px; }
+    .subtitle { font-size: 12px; color: var(--muted); margin-bottom: 16px; }
+    nav ul { list-style: none; padding: 0; margin: 0; }
+    nav li { margin: 8px 0; }
+    .nav-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; text-decoration: none; color: var(--text);
+      border: 1px solid #eef2ff; border-radius: 12px; background: #fff;
+      transition: box-shadow .2s ease, border-color .2s ease, transform .05s ease;
+    }
+    .nav-link:hover { border-color: var(--primary-2); box-shadow: var(--shadow); }
+    .nav-link.active { box-shadow: 0 0 0 3px var(--ring); border-color: var(--primary-2); }
+    .icon { width: 18px; height: 18px; display: grid; place-items: center; color: var(--primary); }
+    .spacer { height: 8px; }
+
+    main { padding: 28px; }
+    .hero {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: #fff; border-radius: var(--radius);
+      padding: 40px 28px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .hero::after { content: ""; position: absolute; inset: -20% -10% auto auto; width: 500px; height: 220px; background: radial-gradient(300px 150px at 70% 30%, rgba(255,255,255,.35), transparent 60%); transform: rotate(12deg); }
+    .hero h1 { margin: 0 0 6px; font-size: 34px; letter-spacing: .3px; }
+    .hero p { margin: 0; color: #eef2ff; }
+    .hero .cta { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { padding: 10px 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.15); color: #fff; cursor: pointer; text-decoration: none; }
+    .btn:hover { background: rgba(255,255,255,.22); }
+
+    .grid {
+      margin-top: 22px;
+      display: grid; gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    @media (max-width: 1100px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 740px) {
+      .app { grid-template-columns: 1fr; }
+      aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid #eef2ff; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--surface); border: 1px solid #eef2ff; border-radius: 14px; padding: 18px; box-shadow: var(--shadow);
+      transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease;
+      text-decoration: none; color: inherit; display: block;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(99,102,241,.18); border-color: #d4dcff; }
+    .card h3 { margin: 6px 0 8px; font-size: 18px; }
+    .badge { display: inline-block; font-size: 12px; color: #6d28d9; background: #ede9fe; border: 1px solid #ddd6fe; padding: 2px 8px; border-radius: 999px; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    section.topic { scroll-margin-top: 80px; margin-top: 26px; }
+    section.topic .section-card { background: #fff; border: 1px solid #eef2ff; border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
+    section.topic h2 { margin: 0 0 8px; font-size: 22px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">Navegación</div>
+      <div class="subtitle">Guía elegante de CSS</div>
+      <nav>
+        <ul id="navList">
+          <li><a class="nav-link" href="sintaxis-css.html"><span class="icon">1</span><span>Sintaxis de CSS</span></a></li>
+          <li><a class="nav-link" href="tipos-selectores-basicos.html"><span class="icon">2</span><span>Tipos de selectores básicos</span></a></li>
+          <li><a class="nav-link" href="selectores-combinados-jerarquicos.html"><span class="icon">3</span><span>Selectores combinados y jerárquicos</span></a></li>
+          <li><a class="nav-link" href="colores-css.html"><span class="icon">4</span><span>Colores en CSS</span></a></li>
+          <li><a class="nav-link" href="unidades-medida.html"><span class="icon">5</span><span>Unidades de medida</span></a></li>
+          <li><a class="nav-link" href="propiedades-texto.html"><span class="icon">6</span><span>Propiedades de texto</span></a></li>
+          <li><a class="nav-link" href="propiedades-fondo.html"><span class="icon">7</span><span>Propiedades de fondo (background)</span></a></li>
+          <li><a class="nav-link" href="box-model.html"><span class="icon">8</span><span>Box Model (modelo de caja)</span></a></li>
+          <li><a class="nav-link" href="display.html"><span class="icon">9</span><span>Display</span></a></li>
+          <li><a class="nav-link" href="position-overflow-zindex.html"><span class="icon">10</span><span>Position, Overflow y z-index</span></a></li>
+          <li><a class="nav-link" href="flexbox.html"><span class="icon">11</span><span>Flexbox (diseño flexible)</span></a></li>
+          <li><a class="nav-link" href="grid.html"><span class="icon">12</span><span>Grid</span></a></li>
+          <li><a class="nav-link" href="pseudo-clases.html"><span class="icon">13</span><span>Pseudo-clases</span></a></li>
+          <li><a class="nav-link" href="pseudo-elementos.html"><span class="icon">14</span><span>Pseudo-elementos</span></a></li>
+                 <li><a class="nav-link" href="transiciones.html"><span class="icon">15</span><span>transiciones</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main>
+      <header class="hero">
+        <h1>Guía Completa de CSS</h1>
+        <p>Aprende CSS desde lo esencial hasta técnicas modernas con un diseño elegante.</p>
+        <div class="cta">
+          <a class="btn" href="#inicio">Explorar Temas</a>
+          <a class="btn" href="#Sintaxis-de-CSS">Comenzar por el principio</a>
+        </div>
+      </header>
+
+      <div id="inicio" class="grid">
+        <a class="card" href="sintaxis-css.html"><span class="badge">1</span><h3>Sintaxis de CSS</h3><p>Reglas, selectores y declaraciones.</p></a>
+        <a class="card" href="tipos-selectores-basicos.html"><span class="badge">2</span><h3>Tipos de selectores básicos</h3><p>Etiqueta, clase, id y universal.</p></a>
+        <a class="card" href="selectores-combinados-jerarquicos.html"><span class="badge">3</span><h3>Selectores combinados y jerárquicos</h3><p>Descendiente, hijo, adyacente, general.</p></a>
+        <a class="card" href="colores-css.html"><span class="badge">4</span><h3>Colores en CSS</h3><p>HEX, RGB(A), HSL(A) y variables.</p></a>
+        <a class="card" href="unidades-medida.html"><span class="badge">5</span><h3>Unidades de medida</h3><p>px, %, em, rem, vh, vw, ch.</p></a>
+        <a class="card" href="propiedades-texto.html"><span class="badge">6</span><h3>Propiedades de texto</h3><p>Fuente, tamaño, interlineado, alineación.</p></a>
+        <a class="card" href="propiedades-fondo.html"><span class="badge">7</span><h3>Propiedades de fondo (background)</h3><p>background, images, repeat, position.</p></a>
+        <a class="card" href="box-model.html"><span class="badge">8</span><h3>Box Model (modelo de caja)</h3><p>content, padding, border, margin.</p></a>
+        <a class="card" href="display.html"><span class="badge">9</span><h3>Display</h3><p>block, inline, inline-block, etc.</p></a>
+        <a class="card" href="position-overflow-zindex.html"><span class="badge">10</span><h3>Position, Overflow y z-index</h3><p>Flujo, posicionamiento y capas.</p></a>
+        <a class="card" href="flexbox.html"><span class="badge">11</span><h3>Flexbox (diseño flexible)</h3><p>Ejes, alineación y distribución.</p></a>
+        <a class="card" href="grid.html"><span class="badge">12</span><h3>Grid</h3><p>Filas, columnas y áreas.</p></a>
+        <a class="card" href="pseudo-clases.html"><span class="badge">13</span><h3>Pseudo-clases</h3><p>:hover, :focus, :nth-child...</p></a>
+        <a class="card" href="pseudo-elementos.html"><span class="badge">14</span><h3>Pseudo-elementos</h3><p>::before, ::after, ::first-line...</p></a>
+      </div>
+
+      <!-- En esta portada, usa las páginas de cada tema para el contenido. -->
+    </main>
+  </div>
+  
+</body>
+</html>
+
+

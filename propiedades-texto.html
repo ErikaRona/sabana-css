@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Propiedades de texto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f6f7fb; --surface:#ffffff; --text:#1f2937; --muted:#6b7280; --primary:#7c3aed; --primary-2:#a78bfa; --ring:rgba(124,58,237,.25); --shadow:0 10px 30px rgba(0,0,0,.08); --radius:16px; }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(1200px 800px at -10% -20%, #ede9fe 0%, transparent 60%),radial-gradient(1200px 800px at 110% -10%, #e0e7ff 0%, transparent 60%),var(--bg);color:var(--text)}
+    .app{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+    aside{position:sticky;top:0;height:100vh;overflow:auto;padding:22px;border-right:1px solid #eef2ff;background:linear-gradient(180deg,#faf5ff,#ffffff)}
+    .brand{font-weight:700;font-size:20px}.subtitle{font-size:12px;color:var(--muted);margin-bottom:16px}
+    nav ul{list-style:none;padding:0;margin:0} nav li{margin:8px 0}
+    .nav-link{display:flex;align-items:center;gap:10px;padding:10px 12px;text-decoration:none;color:var(--text);border:1px solid #eef2ff;border-radius:12px;background:#fff;transition:box-shadow .2s ease,border-color .2s ease,transform .05s ease}
+    .nav-link:hover{border-color:var(--primary-2);box-shadow:var(--shadow)} .nav-link.active{box-shadow:0 0 0 3px var(--ring);border-color:var(--primary-2)}
+    .icon{width:18px;height:18px;display:grid;place-items:center;color:var(--primary)}
+    main{padding:28px}
+    .page{background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff;border-radius:var(--radius);padding:34px 24px;box-shadow:var(--shadow);margin-bottom:20px;position:relative;overflow:hidden}
+    .page::after{content:"";position:absolute;inset:-20% -10% auto auto;width:500px;height:220px;background:radial-gradient(300px 150px at 70% 30%, rgba(255,255,255,.35), transparent 60%);transform:rotate(12deg)}
+    h1{margin:0 0 6px;font-size:30px} .lead{margin:0;color:#eef2ff}
+    .content{background:#fff;border:1px solid #eef2ff;border-radius:14px;padding:18px;box-shadow:var(--shadow);color:var(--text)}
+    pre{background:#0b1021;color:#e5e7eb;padding:12px;border-radius:12px;overflow:auto}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">Navegación</div>
+      <div class="subtitle">Guía elegante de CSS</div>
+      <nav>
+        <ul>
+          <li><a class="nav-link" href="index.html"><span class="icon">🏠</span><span>Inicio</span></a></li>
+          <li><a class="nav-link" href="sintaxis-css.html"><span class="icon">1</span><span>Sintaxis de CSS</span></a></li>
+          <li><a class="nav-link" href="tipos-selectores-basicos.html"><span class="icon">2</span><span>Tipos de selectores básicos</span></a></li>
+          <li><a class="nav-link" href="selectores-combinados-jerarquicos.html"><span class="icon">3</span><span>Selectores combinados y jerárquicos</span></a></li>
+          <li><a class="nav-link" href="colores-css.html"><span class="icon">4</span><span>Colores en CSS</span></a></li>
+          <li><a class="nav-link" href="unidades-medida.html"><span class="icon">5</span><span>Unidades de medida</span></a></li>
+          <li><a class="nav-link active" href="propiedades-texto.html"><span class="icon">6</span><span>Propiedades de texto</span></a></li>
+          <li><a class="nav-link" href="propiedades-fondo.html"><span class="icon">7</span><span>Propiedades de fondo</span></a></li>
+          <li><a class="nav-link" href="box-model.html"><span class="icon">8</span><span>Box Model</span></a></li>
+          <li><a class="nav-link" href="display.html"><span class="icon">9</span><span>Display</span></a></li>
+          <li><a class="nav-link" href="position-overflow-zindex.html"><span class="icon">10</span><span>Position/Overflow/z-index</span></a></li>
+          <li><a class="nav-link" href="flexbox.html"><span class="icon">11</span><span>Flexbox</span></a></li>
+          <li><a class="nav-link" href="grid.html"><span class="icon">12</span><span>Grid</span></a></li>
+          <li><a class="nav-link" href="pseudo-clases.html"><span class="icon">13</span><span>Pseudo-clases</span></a></li>
+          <li><a class="nav-link" href="pseudo-elementos.html"><span class="icon">14</span><span>Pseudo-elementos</span></a></li>
+        <li><a class="nav-link" href="transiciones.html"><span class="icon">15</span><span>transiciones</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="page">
+        <h1>6. Propiedades de texto</h1>
+        <p class="lead">Alineación, decoración, transformación, espaciado y más.</p>
+      </header>
+
+      <article class="content">
+        <h2>Resumen rápido</h2>
+        <p>Las propiedades de texto en CSS permiten dar formato, mejorar la legibilidad y controlar la apariencia del contenido textual en una página. Desde el color y la alineación hasta transformaciones avanzadas.</p>
+        <pre><code>.title {
+  color: #1f2937;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: underline;
+}</code></pre>
+      </article>
+
+      <article class="content" id="color">
+        <h2><code>color</code></h2>
+        <p>Define el color del texto. Se puede expresar en nombres, hexadecimales, RGB, HSL, etc.</p>
+        <pre><code>p { color: #7c3aed; }</code></pre>
+      </article>
+
+      <article class="content" id="align">
+        <h2><code>text-align</code></h2>
+        <p>Controla la alineación horizontal del texto.</p>
+        <ul>
+          <li><code>left</code> — alineado a la izquierda (por defecto).</li>
+          <li><code>right</code> — alineado a la derecha.</li>
+          <li><code>center</code> — centrado.</li>
+          <li><code>justify</code> — justificado a ambos márgenes.</li>
+        </ul>
+        <pre><code>.paragraph { text-align: justify; }</code></pre>
+      </article>
+
+      <article class="content" id="decoration">
+        <h2><code>text-decoration</code></h2>
+        <p>Permite añadir o quitar decoraciones al texto, como subrayado o tachado.</p>
+        <ul>
+          <li><code>underline</code> — subrayado.</li>
+          <li><code>overline</code> — línea arriba.</li>
+          <li><code>line-through</code> — tachado.</li>
+          <li><code>none</code> — sin decoración.</li>
+        </ul>
+        <pre><code>a { text-decoration: none; }</code></pre>
+      </article>
+
+      <article class="content" id="transform">
+        <h2><code>text-transform</code></h2>
+        <p>Controla la capitalización del texto.</p>
+        <ul>
+          <li><code>uppercase</code> — convierte todo a mayúsculas.</li>
+          <li><code>lowercase</code> — convierte todo a minúsculas.</li>
+          <li><code>capitalize</code> — pone en mayúscula la primera letra de cada palabra.</li>
+        </ul>
+        <pre><code>h1 { text-transform: capitalize; }</code></pre>
+      </article>
+
+      <article class="content" id="spacing">
+        <h2>Espaciado</h2>
+        <ul>
+          <li><code>letter-spacing</code> — espacio entre caracteres.</li>
+          <li><code>word-spacing</code> — espacio entre palabras.</li>
+          <li><code>line-height</code> — altura de línea (espacio entre líneas de texto).</li>
+        </ul>
+        <pre><code>.text {
+  letter-spacing: 1px;
+  word-spacing: 4px;
+  line-height: 1.6;
+}</code></pre>
+      </article>
+
+      <article class="content" id="shadow">
+        <h2><code>text-shadow</code></h2>
+        <p>Añade una sombra al texto. La sintaxis básica es: desplazamiento-x, desplazamiento-y, desenfoque, color.</p>
+        <pre><code>.shadow {
+  text-shadow: 2px 2px 6px rgba(0,0,0,.3);
+}</code></pre>
+      </article>
+
+      <article class="content" id="indent">
+        <h2><code>text-indent</code></h2>
+        <p>Agrega sangría a la primera línea de un párrafo.</p>
+        <pre><code>p { text-indent: 2em; }</code></pre>
+      </article>
+
+      <article class="content" id="overflow">
+        <h2>Manejo de texto largo</h2>
+        <ul>
+          <li><code>white-space</code> — controla saltos de línea automáticos.</li>
+          <li><code>overflow-wrap</code> / <code>word-break</code> — controlan cómo se rompen las palabras largas.</li>
+          <li><code>text-overflow</code> — maneja el texto que no cabe (por ejemplo, con puntos suspensivos).</li>
+        </ul>
+        <pre><code>.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}</code></pre>
+      </article>
+
+      <article class="content" id="vertical">
+        <h2>Escritura vertical y dirección</h2>
+        <p>CSS también permite controlar la orientación y dirección del texto.</p>
+        <ul>
+          <li><code>direction: rtl;</code> — texto de derecha a izquierda.</li>
+          <li><code>writing-mode: vertical-rl;</code> — texto en columna vertical de arriba a abajo.</li>
+        </ul>
+        <pre><code>.vertical {
+  writing-mode: vertical-rl;
+}</code></pre>
+      </article>
+
+      <article class="content" id="cheatsheet">
+        <h2>Hoja rápida (cheatsheet)</h2>
+        <pre><code>color: <color>;
+text-align: left | right | center | justify;
+text-decoration: none | underline | overline | line-through;
+text-transform: uppercase | lowercase | capitalize;
+letter-spacing: <length>;
+word-spacing: <length>;
+line-height: <number|length>;
+text-shadow: h-offset v-offset blur color;
+text-indent: <length>;
+white-space: normal | nowrap | pre | pre-wrap;
+word-break: normal | break-all | keep-all;
+overflow-wrap: normal | break-word;
+text-overflow: clip | ellipsis;
+writing-mode: horizontal-tb | vertical-rl | vertical-lr;
+</code></pre>
+      </article>
+
+    </main>
+  </div>
+</body>
+</html>
